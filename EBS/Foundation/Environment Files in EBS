@@ -32,9 +32,14 @@ TEST.ebsdbn1.env
 ****important directories in Database Tier****
 1-dbhome
 2- $TNS_ADMIN
-3-appsutil : Contect File, scripts, clone
+3-appsutil : Context File, scripts, clone
 
 --DEMO 
 . TEST.ebsdbn1.env
 echo $ORACLE_SID
 echo $TNS_ADMIN
+
+cd /u01/test/dbhome/12.1.0/appsutil/
+
+--TEST_ebsdbn1/xml        ->    Context File ( a consolidated configuration file of DB tier )
+
