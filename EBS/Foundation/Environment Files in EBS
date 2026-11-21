@@ -1,9 +1,7 @@
 - Environment files define the runtime configuration of Oracle EBS.
-
 - They contain environment variables such as ORACLE_HOME, APPL_TOP, and database connection details.
-
+-An environment file is a script you source in your shell session. It sets environment variables (such as ORACLE_HOME, APPL_TOP, and PATH) so EBS commands run correctly.
 - These files must be sourced before running any EBS commands.
-
 - There are two main types:
   - APPSORA.env (legacy environment file)
   - <CONTEXT_NAME>.env (AutoConfig-generated, instance-specific)
@@ -11,3 +9,32 @@
 - The context-based environment file is the recommended approach in modern EBS systems.
 
 - Using the wrong environment file may result in connecting to the wrong database or executing incorrect operations.
+
+
+## in Application Tier
+Env File: EBSapps.env
+
+Usage:
+
+source /u01/fs1/EBSapps.env run
+source /u01/fs1/EBSapps.env patch
+
+run = the file system the live system is running on (most commonly used; adop is started from it).
+patch = the file system that patches are applied to (used in a few cases, such as troubleshooting).
+
+## in Database Tier (Multitenant)
+devcdb.ebsdbn1.env → for the CDB (the instance): startup/shutdown, listener, backups, and instance parameters.  
+                   → This is the one used most often.
+DEV_ebsdbn1.env → for the PDB (the EBS data itself): used when the task is at the PDB level, such as running AutoConfig on the DB tier.
+      OR          
+TEST.ebsdbn1.env
+
+****important directories in Database Tier****
+1-dbhome
+2- $TNS_ADMIN
+3-appsutil : Contect File, scripts, clone
+
+--DEMO 
+. TEST.ebsdbn1.env
+echo $ORACLE_SID
+echo $TNS_ADMIN
