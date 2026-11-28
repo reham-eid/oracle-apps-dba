@@ -1,0 +1,107 @@
+The EBS database is split into several schemas. 
+A schema is an account in the database that owns a set of objects (tables, packages, and so on). 
+Each of them has a specific role:
+
+Schema	                 Role in one sentence
+APPLSYS                  	Owns EBS foundation tables (FND / AOL)
+Product                   schemas	Each owns the data of one module (finance, purchasing, ...)
+APPS	                    The interface the application runs as; it sees everything
+APPLSYSPUB	              A very limited account used only at login time
+
+1. APPLSYS
+Owner of the Application Object Library (AOL) tables, whose names start with FND_.
+
+It holds what makes EBS work as a system:
+Users: FND_USER
+Responsibilities and menus
+Concurrent requests and programs: FND_CONCURRENT_REQUESTS
+Profile options
+Lookups and flexfields
+
+It is the administrative core, not business data (invoices and so on).
+Its password is changed with the FNDCPASS utility OR AFPASSWD, not a plain ALTER USER, because EBS also stores schema passwords in encrypted form inside its own tables.
+
+2. Product Schemas
+Each module (product) has its own schema that owns its tables, indexes, and sequences.
+Examples (the name is usually the product short name):
+Schema	Module
+GL	    General Ledger
+AP	    Payables
+AR    	Receivables
+PO    	Purchasing
+INV	    Inventory
+ONT    	Order Management
+HR    	Human Resources
+
+The real business data lives here (invoices, purchase orders, journal entries).
+
+In 12.2 with Edition-Based Redefinition, the real table in a product schema has a 
+# suffix (for example AP_INVOICES_ALL#), with an editioning view on top carrying the normal name.
+
+3. APPS
+The most important schema operationally. Everything in EBS (Forms, Reports, Concurrent Programs, self-service pages) connects as APPS to do its work.
+
+It has almost no data of its own. It contains:
+Synonyms for all objects in APPLSYS and every product schema.
+EBS PL/SQL packages and views (the shared code).
+
+So instead of the application visiting each schema separately, it connects to APPS and sees everything in one place.
+It has broad privileges on all schemas, which makes it very sensitive.
+In 12.2 it is the main schema in the editions setup (the code in APPS is what gets two versions, in the Run and Patch Edition).
+
+DBAs use it for daily work:
+
+sqlplus apps/<password>@<service>
+Its password is changed together with APPLSYS using FNDCPASS OR AFPASSWD.
+
+4. APPLSYSPUB
+A public, very low-privilege account.
+It is used before the user logs in. 
+When you open the EBS login page, the system does not yet know who you are, 
+and connecting as APPS (too powerful) would be unsafe. 
+So it connects as APPLSYSPUB (the old default password was PUB) to validate the username and password you typed.
+
+Its privileges are only enough to run authentication packages (such as FND_WEB_SEC).
+If validation succeeds, the session switches to APPS.
+
+Security note: its default password must be changed, since it is well known.
+
+The Full Picture: Connection Flow
+
+User opens the Login page
+        │
+        ▼
+ APPLSYSPUB   ← validates username/password (limited privileges)
+        │ success
+        ▼
+ APPS         ← the session runs as this (synonyms + packages)
+        │
+        ├──► APPLSYS          (FND tables: users, responsibilities, concurrent)
+        └──► Product schemas  (AP, AR, GL, PO...: business data)
+
+
+Useful Queries
+
+All registered EBS schemas:
+
+sql
+SELECT oracle_username, read_only_flag
+FROM   fnd_oracle_userid
+ORDER  BY 1;
+
+Object counts in specific schemas:
+
+sql
+SELECT owner, object_type, COUNT(*)
+FROM   dba_objects
+WHERE  owner IN ('APPS','APPLSYS')
+GROUP  BY owner, object_type
+ORDER  BY 1,2;
+
+Note: in Multitenant these schemas live in the PDB, so you must be in its container.
+
+Quick Summary
+APPLSYS = system tables.
+Product schemas = business data.
+APPS = the layer that sees both, and what the application runs as.
+APPLSYSPUB = a small gate for initial login.
