@@ -1,0 +1,89 @@
+ORDER OF STARTING :  
+ DB
+ DB LISTENER
+ APP SERVICES
+
+ORDER OF STOPPING :
+ APP SERVICES
+ DB LISTENER 
+ DB
+
+APP USER : applmgr
+DB USER  : oracle
+
+Note: in EBS R12.2 oracle DB 19c must be container CDB not single DB 
+
+==========================================
+DEMO OF STARTING: with 2 Node archeticture
+==========================================
+
+===in DB NODE===
+cd /u01/dev/dbhome/19.0.0/
+ls *.env
+-- devcdb_ebsdbn1.env  DEV_ebsdbn1.env
+
+set the environment of the cdb 
+
+.devcdb_ebsdbn1.env
+
+--go to scriptes path (also you can do it manually)
+cd /u01/dev/dbhome/19.0.0/appsutil/scripts/DEV_ebsdbn1/
+--start database 
+./addbctl.sh start
+
+--start listener (the listener name is same as the name of the cdb)
+./addlnctl.sh start devcdb
+
+ps -ef | grep tns
+
+===in APP NODE===
+
+cd /u01/dev
+./EBSapps.env run
+
+--verify the database connectivity
+sqlplus apps/apps
+
+exit
+
+--start the services
+cd $ADMIN_SCRIPTS_HOME
+
+./adstrtal.sh apps/apps
+ Weblogic server password:
+
+ *Usually it takes around 5 to 10 minutes of time to start the services*
+ --STATUS = 0 OR 2 -> all the services have been successfully started.
+ 
+ grep -i s_login $CONTEXT_FILE
+--TAKE THE URL
+
+OR
+
+sqlplus apps/apps
+select home_url from icx_parameters;
+
+==========================================
+DEMO OF STOPPING: with 2 Node archeticture
+==========================================
+
+===in APP NODE===
+
+cd $ADMIN_SCRIPTS_HOME
+./adstpall.sh apps/apps
+ Weblogic server password:
+
+ ===in DB NODE===
+cd /u01/dev/dbhome/19.0.0/
+--stop DB manually
+echo $ORACLE_SID
+--devcdb
+
+lsnrctl stop devcdb
+
+sqlplus '/as sysdba'
+shut immediate
+
+--stop DB by script
+cd /u01/dev/dbhome/19.0.0/appsutil/scripts/DEV_ebsdbn1/
+./addbctl.sh stop immediate
