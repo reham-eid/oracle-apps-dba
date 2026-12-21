@@ -1,0 +1,16 @@
+both of the file systems FS1 and FS2 have FMW_HOME
+
+                                                                   FS1
+                                                                    |
+                                                                FMW_HOME
+       ____________________________________________________________|____________________________________________________________
+      |           |                |                               |                     |                  |                  |
+     jdk        logs         oracle_common                    user_projects             utils             webtier         wlserver_10.3(contain WLS binaries&libraries)
+                          (Contain Java Required                   |            (Contain HTTP server        |
+                           Files JRFs )                            |            instance used by EBS)       |
+                                                         __________|__________                    __________|__________
+                                                        |                     |                  |                     |
+                                                     application        domains                  install               instances
+
+$EBS_DOMAIN_HOME
+$EBS_ORACLE_HOME
