@@ -1,0 +1,42 @@
+the non-addition file system that is also called as FS_NR
+
+The important directories that are there in the FS_NE:
+
+fs_ne
+  |
+EBSapps
+  |
+  |_appl
+  |  |___ad
+  |  |   |_bin
+  |  |   |  |__adop
+  |  |   |
+  |  |   |_custom
+  |  |      |
+  |  |      |__adop_sync.drv  -> contains the customization for synchronization between both FS one and FS two file systems.
+  |  |
+  |  |__<product_name>
+  |  |__<product_name>
+  |
+  |_$PATCH_TOP (Where all patches downloaded)
+  |
+  |_log
+     |___adop (log files_
+           |__<sdop session id>
+
+
+$NS_BASE
+ADOP that is AD online patching utility is in fs_ne
+fs_ne contains the patching related log files 
+all the patches was applied in $PATCH_TOP
+fs_ne also contains the concurrent processing log files
+
+
+DEMO:
+
+cd /u01/test/fs_ne/EBSapps
+cd appl/ad/bin
+
+cd $PATCH_TOP
+pwd
+/u01/test/fs_ne/EBSapps/patch
