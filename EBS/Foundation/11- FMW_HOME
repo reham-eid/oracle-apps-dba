@@ -1,4 +1,5 @@
 both of the file systems FS1 and FS2 have FMW_HOME
+is the important technology stack components of the application tire out of all the products
 
                                                                    FS1
                                                                     |
@@ -12,5 +13,29 @@ both of the file systems FS1 and FS2 have FMW_HOME
                                                         |                     |                  |                     |
                                                      application        domains                  install               instances
 
-$EBS_DOMAIN_HOME
-$EBS_ORACLE_HOME
+There are several Oracle homes which are there under Fusion mware home
+$EBS_DOMAIN_HOME -> wlserver_10.3
+$EBS_ORACLE_HOME -> oracle_common
+webtier -> Contain the HTTP server instance used by EBS
+$EBS_ORACLE_HOME -> Contain all the configuration files related to oacore, forms, oafm, and forms-c4ws
+
+in manitainance
+ patch the web logic 10.3 and patch Oracle_common you also patch webtier
+
+Demo:
+
+cd /u01/test
+. EBSapps.env run
+
+cd fs1/FMW_HOME
+
+cat domain-registry.XML
+--it shows the EBS_domain
+
+
+
+cd $EBS_DOMAIN_HOME/servers
+--we can see all the admin servers web logic admin server and the manage servers
+cd AdminServer/
+ls
+cd logs/
