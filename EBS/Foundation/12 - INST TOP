@@ -1,0 +1,32 @@
+INST TOP dir in both fs1 or fs2 file system 
+
+                              fs1
+                               |
+                              inst
+                               |
+       ┌──────────┬────────────┼──────────┬──────────┬─────────┬─────────┐
+       |          |            |          |          |         |         |
+     admin      appl        appltmp      logs       ora       out      pids
+       |          |            |          |          |                   |
+    ┌──┴──┐    ┌──┴──┐        TXK      ┌──┴──┐    ┌──┴──┐               appl
+    |     |    |     |                 |     |    |     |
+ install scripts admin fnd            appl   ora 10.1.2 FMW
+
+INST TOP components:
+$CONTEXT_FILE
+
+ cd /u01/test
+ EBSapps.env fs1 fs2 fs_ne
+. EBSapps.env run
+
+ echo $INST TOP
+ -- /u01/test/fs1/inst/apps/TEST_ebsappn1
+ cd inst/apps/TEST_ebsappn1/
+
+ ls
+admin appl appltmp logs oam ora out pids portal rgf soa temp
+
+echo $ADMIN_SCRIPT_HOME
+/u01/test/fs1/inst/apps/TEST_ebsappn1/admin/scripts
+
+
