@@ -1,0 +1,21 @@
+
+                              COMMON_TOP
+                                  |
+          ┌──────────────┬────────┼────────┬──────────────┐
+          |              |        |        |              |
+        admin          java    _pages    util          webapps
+                         |     Compiled   |               |
+                    ┌────┴───┐  JSPs   ┌──┴──┐        ┌────┴────┐
+                    |        |         |     |        |         |
+                 classes    lib       java   jre    oacore     oafm
+                ($JAVA_TOP) ($AF_JLIB)          |       |         |
+                    |        |                 |       |    webservices
+              Expanded    JAR and              |    ┌──┴──────┐
+              classes     zip files            |    |         |
+                                                |   html    META-inf
+                                                |    |
+                                                |  WEB-inf
+                                                |    |
+                                                |  web.xml
+
+ 
