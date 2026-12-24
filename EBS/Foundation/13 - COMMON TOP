@@ -1,3 +1,5 @@
+COMMON_TOP: it basically contains several files and directories which provide the common functionality or common features to all the products in Oracle Business Suite.
+
 
                               COMMON_TOP
                                   |
@@ -8,14 +10,32 @@
                     ┌────┴───┐  JSPs   ┌──┴──┐        ┌────┴────┐
                     |        |         |     |        |         |
                  classes    lib       java   jre    oacore     oafm
-                ($JAVA_TOP) ($AF_JLIB)          |       |         |
-                    |        |                 |       |    webservices
-              Expanded    JAR and              |    ┌──┴──────┐
-              classes     zip files            |    |         |
-                                                |   html    META-inf
-                                                |    |
-                                                |  WEB-inf
-                                                |    |
-                                                |  web.xml
+                ($JAVA_TOP) ($AF_JLIB)                 |         |
+                    |        |                         |    webservices
+              Expanded    JAR and                   ┌──┴──────┐
+              classes     zip files                 |         |
+                                                   html    META-inf
+                                                    |
+                                                  WEB-inf
+                                                    |
+                                                  web.xml
 
  
+COMMON_TOP contains:
+1-Java class files which are related to all the products under $JAVA_TOP
+when customer customizing HTML pages or JSP pages they must keep it under the $JAVA_TOP
+2-All the JAR files and the ZIP files are are installed in the lib directory under the $COMMON_TOP. 
+3-The util directory under $COMMON_TOP which contains the JDK and JRE.
+4-One of the most important things is under $COMMON_TOP, you will see a clone directory and that clone directory contains the scripts to clone Oracle Business Suite
+
+cd $COMMON_TOP/clone/bin
+
+
+
+
+
+
+
+
+
+
