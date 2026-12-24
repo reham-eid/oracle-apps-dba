@@ -4,9 +4,9 @@ COMMON_TOP: it basically contains several files and directories which provide th
                               COMMON_TOP
                                   |
           ┌──────────────┬────────┼────────┬──────────────┐
-          |              |        |        |              |
-        admin          java    _pages    util          webapps
-                         |     Compiled   |               |
+          |      |       |        |        |              |
+        admin  clone   java    _pages    util          webapps
+                         |     Compiled   |                |
                     ┌────┴───┐  JSPs   ┌──┴──┐        ┌────┴────┐
                     |        |         |     |        |         |
                  classes    lib       java   jre    oacore     oafm
@@ -31,7 +31,19 @@ when customer customizing HTML pages or JSP pages they must keep it under the $J
 cd $COMMON_TOP/clone/bin
 
 
+cd /u01/test
+ EBSapps.env fs1 fs2 fs_ne
+. EBSapps.env run
 
+ echo $COMMON_TOP
+ -- /u01/test/fs1/EBSapps/comn
+ cd inst/apps/TEST_ebsappn1/
+
+ ls
+admin appl appltmp logs oam ora out pids portal rgf soa temp
+
+echo $ADMIN_SCRIPT_HOME
+/u01/test/fs1/inst/apps/TEST_ebsappn1/admin/scripts
 
 
 
