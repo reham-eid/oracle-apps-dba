@@ -1,0 +1,9 @@
+When users login in EBS , all thier details can be found in FND_USER table
+
+each user must granted certin privileges , according these privileges can access diffrent Menus and Functions in EBS.
+There are two types of functions which can be accessed by the user : Form (java based application), HTML pages such as OAF pages
+
+In order to access Forms (java based application) you must have JRE installed in your PC
+
+
+There is something called oracle applications manager OAM which helps the DBA to monitor and administer oracle EBS from front-end 
