@@ -1,0 +1,29 @@
+what is context file what is the purpose of the context file ?
+is a repository of environment specific details in oracle  e-business suite, there are 2 context files: one in DB , one in app
+there are two ways to edit the context : using vi , using oracle applications manager OAM
+auto config is going to use this context file to manage the entire application tier configuration
+
+the locations of  context file?
+in DB tier  -> $ORACLE_HOME/appsutil/<sid_hostname>.xml
+in app tier -> $INST_TOP/appl/admin/<sid_hostname>.xml
+
+what is autoconfig and what happens when you run autoconfig ? what are the scenarios you use autoconfig ? what is the location of autoconfig log file?
+is a utility used by apps dba to manage the applications configuration we can run auto config on both database and application tires.
+
+what is the responsibility of auto config ?
+when any of the changes are done to the context files it is the responsibility of auto config to make sure that these changes which are done in the context files 
+are propagated across the file system
+SO : the responsibility of modifying the the configuration files automatically is DONE BY auto config
+
+example of changes in context file ?
+APPLCSF 
+EBS URL
+Web entry protocol
+session timeout which is there in release 12.1 
+discover urls 
+weblogic admin console access : shows the list of ips which are allowed to access the weblogic admin console 
+
+cd $ORACLE_HOME/appsutil/scripts/<CONTEXT_HOME>
+
+./adautocfg.sh
+--apps password
