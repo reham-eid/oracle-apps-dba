@@ -23,7 +23,50 @@ session timeout which is there in release 12.1
 discover urls 
 weblogic admin console access : shows the list of ips which are allowed to access the weblogic admin console 
 
+
+--once we make any change in context file , we must run autoconfig
+--when you apply this AD or TXK type of patches or RU patch autoconfig is run automatically
+
 cd $ORACLE_HOME/appsutil/scripts/<CONTEXT_HOME>
 
 ./adautocfg.sh
 --apps password
+
+
+******Migrate latest autoconfig templates from application tier to DB tier******
+--on app tier
+cd $AD_TOP/bin
+perl admkappsutil.pl
+--when you run the script it will generate the required absolute zip
+--copy the output location to the db tier $ORACLE_HOME
+scp 
+
+--on DB tier
+--backup first
+cp -r appsutil appsutil_bak
+--extract the zip file in db tire
+unzip -o appsutil.zip
+
+--go to $ORACLE_HOME
+. EBSDB_apps.env run
+--run autoconfig
+
+cd $ORACLE_HOME/appsutil/scripts/<CONTEXT_HOME>
+
+./adautocfg.sh
+--apps password
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
