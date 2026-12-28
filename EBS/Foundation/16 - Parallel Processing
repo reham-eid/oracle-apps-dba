@@ -26,7 +26,7 @@ Parallel Processing - Managers and Workers
 7 - When the job is assigned the status will again change
 8 - Once all jobs are complete the FND_INSTALL_PROCESSES table is again dropped automatically
 
-One more concept called Deferred Jobs in parallel processing ?
+Concept called Deferred Jobs in parallel processing ?
 is a job that failed for the first time and was postponed so it can be tried again later, without stopping the whole patch.
 Why does it happen ? 
 The job often depends on something that is not ready yet, such as a table or package that another worker is still creating.
@@ -51,13 +51,32 @@ based on the number of cpus you have you can leave up to two to four times of yo
 For example i have got 8 core system you can give even 16 or 24 number of workers
 SO: you have 24 workers it can run up to 24 jobs at a time
 
+************************************************************************************
 
+AD Controller adctrl utility is mainly used to manage the parallel processing in oracle EBS
+Located in $AD_TOP/bin
 
+when you run adctrl it will show you a lot of prompts: 
+1-Worker status
+2-Restart a failed job  -> WORKER STATUS = Fixed, Restart once it's restart WORKER STATUS change to -> Restarted
+3-Quit a specific worker if it is hanging for example
+4-Integrate the manager that worker fails his job -> SO the manager will fail the job forcefully
+5-If I killed a specific worker process in the OS level then i can tell the manager that the worker has acknowledges to quit
+6-Restart the worker from the current machine -> if the worker is hanging, and you kill manually choose 6 then 2
+7-skip
 
-
-
-
-
+--worker statuses--
++----------------+----------------------------------------------------------------------------------+
+| STATUS         | MEANING                                                                          |
++----------------+----------------------------------------------------------------------------------+
+| Assigned       | The manager assigned a job to the worker, and the worker has not started.       |
+| Completed      | The worker completed the job, and the manager has not yet assigned a new job.   |
+| Failed         | The worker encountered a problem.                                                |
+| Fixed, Restart | The worker should retry the failed operation now that the problem is fixed.     |
+| Restarted      | The worker is retrying a job or has successfully restarted a job.               |
+| Running        | The worker is running a job.                                                     |
+| Wait           | The worker is idle.                                                              |
++----------------+----------------------------------------------------------------------------------+
 
 
 
@@ -65,3 +84,11 @@ SO: you have 24 workers it can run up to 24 jobs at a time
 
  cd /u01/test
 . EBSDB_apps.env run
+
+--show worker log files if we use adadmin
+cd $INST_BASE/EBSapps/log/adadmin/log
+
+--show worker log files if we use adop
+cd $ADOP_LOG_HOME
+
+--each worker hase diffrent name based on the worker number
