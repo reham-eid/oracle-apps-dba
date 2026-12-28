@@ -1,0 +1,17 @@
+What is Parallel Processing ?
+EBS process which is used to run the jobs in the background
+
+The more the number of workers The more are the jobs which you can run in the background 
+workers are nothing but the os processes
+
+SELECT * FROM FND_INSTALL_PROCESSES;
+SELECT FILENAME FROM  FND_INSTALL_PROCESSES WHERE WORKER_ID=1;
+
+AD -> Applications DBA
+
+AD Manager
+AD Workers
+AD Controller 
+
+What is an AD Worker ?
+It is a process started by AD utilities to run database jobs in parallel. We monitor and restart workers using AD Controller (adctrl).
