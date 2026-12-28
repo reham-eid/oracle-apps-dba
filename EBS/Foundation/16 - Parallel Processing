@@ -26,6 +26,41 @@ Parallel Processing - Managers and Workers
 7 - When the job is assigned the status will again change
 8 - Once all jobs are complete the FND_INSTALL_PROCESSES table is again dropped automatically
 
+One more concept called Deferred Jobs in parallel processing ?
+is a job that failed for the first time and was postponed so it can be tried again later, without stopping the whole patch.
+Why does it happen ? 
+The job often depends on something that is not ready yet, such as a table or package that another worker is still creating.
+
+Example:
+Worker 1 runs Job A, and Job A needs something from Job B.
+Job B is not finished, so Job A fails.
+The system defers Job A and gives Worker 1 another job.
+Job B finishes.
+The system tries Job A again, and it usually succeeds.
+
+What should you do?
+-If the job is only Deferred and the patch is still running, you usually do nothing.
+-If it keeps failing for 3 times and becomes Failed, check the log, fix the cause and restart the job from adctrl.
+
+
+*********************How many workers do you have to really use*********************
+                       it depends on the activity you are doing 
+                                         &
+based on the number of cpus you have you can leave up to two to four times of your cpus 
+
+For example i have got 8 core system you can give even 16 or 24 number of workers
+SO: you have 24 workers it can run up to 24 jobs at a time
+
+
+
+
+
+
+
+
+
+
+
 
 
  cd /u01/test
