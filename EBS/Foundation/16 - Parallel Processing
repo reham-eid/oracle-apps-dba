@@ -15,3 +15,18 @@ AD Controller
 
 What is an AD Worker ?
 It is a process started by AD utilities to run database jobs in parallel. We monitor and restart workers using AD Controller (adctrl).
+
+Parallel Processing - Managers and Workers
+1 - Each worker does one job at a time and once that is completed 
+2 - The manager will assign a new job to the worker
+3 - And the worker has a unique id
+4 - It inserts a row for each worker in FND_INSTALL_PROCESSES table
+5 - Focus on the STATUS & CONTROL_CODE columns of these workers
+6 - Whenever the job is complete it will update the STATUS or the CONTROL_CODE 
+7 - When the job is assigned the status will again change
+8 - Once all jobs are complete the FND_INSTALL_PROCESSES table is again dropped automatically
+
+
+
+ cd /u01/test
+. EBSDB_apps.env run
