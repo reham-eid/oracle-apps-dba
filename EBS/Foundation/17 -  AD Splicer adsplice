@@ -1,0 +1,14 @@
+AD Splicer (adsplice) is a utility that adds a new product (module) to Oracle EBS. 
+It registers the product and prepares its directories and database schema. Patches then install its content.
+
+General steps (on Test):
+
+Take a backup.
+Get the splice patch or definition files and place them in $APPL_TOP/admin.
+Review newprods.txt.
+Run adsplice from that directory.
+Check the log and run AutoConfig.
+In R12.2, synchronize the run and patch file systems (adop phase=fs_clone).
+
+When do you use AD Splicer?
+When you need to add a new product or module to an existing EBS environment.
