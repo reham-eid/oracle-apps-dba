@@ -1,0 +1,35 @@
+AD Identification (adident) is a utility that shows the version of all files in APPL_TOP.
+
+Why is it useful?
+
+To confirm that a patch updated a file.
+To give Oracle Support the file version.
+To compare files between Test and Production.
+
+Steps:
+
+Load the environment file.
+Go to the file's directory.
+Run adident Header <file_name>.
+Read the version number, such as 120.5.
+
+How do you check the version of a file in Oracle EBS?
+Use 
+adident Header <file_name>
+
+OR use strings with grep to search for the $Header line.
+
+strings -a <file_name> | grep '$Header'
+
+demo:
+
+cd /u01/install/APPS
+. EBSapps.env run
+
+--go to any folder
+cd $AD_TOP/sql
+
+adident Header ADZ.sql
+
+
+
