@@ -1,0 +1,47 @@
+AD Relink (adrelink.sh) relinks Oracle EBS executables with their libraries, so the programs use the latest library code.
+
+When do you use it?
+
+After a patch or software upgrade, if the instructions require it.
+When an executable is corrupted or fails.
+
+Steps (on Test):
+
+Load the environment file.
+Stop the related services.
+Run adrelink.sh force=y "fnd FNDLIBR" (example).
+Check the log and restart the services.
+
+What is relinking?
+It is rebuilding an executable by linking the program with its required libraries.
+
+cd $AD_TOP/bin
+adrelink.sh force=y 'AD <target>'
+
+
+                        AD Relink vs Relink app program
++----------------------+-------------------------+--------------------------------+
+|                      | adrelink.sh             | Relink Applications Programs   |
++----------------------+-------------------------+--------------------------------+
+| Type                 | Command-line script     | Menu option in adadmin         |
++----------------------+-------------------------+--------------------------------+
+| Scope                | Specific programs       | Programs of selected products  |
++----------------------+-------------------------+--------------------------------+
+| Use                  | Fixing one executable   | Maintenance using guided       |
+|                      |                         | prompts                        |
++----------------------+-------------------------+--------------------------------+
+
+-> adrelink.sh is used to relink specific programs from the command line, 
+-> while "Relink Applications programs" is an adadmin menu option for relinking programs by product.
+
+
+-> Relink application programs can be used to relink any executable of any product except AD. 
+-> AD relink.sh can be used for all the products, BUT it's mainly used for AD.
+
+
+DEMO:
+
+cd $AD_TOP/bin
+adrelink.sh force=Y 'AD adpatch'
+--Done. Always remember the status exiting is zero, which means that the success the activity has been successful.
+
